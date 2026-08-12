@@ -23,6 +23,10 @@ on:
   pull_request:
     branches:
       - main
+    types:
+      - opened
+      - synchronize
+      - reopened
     paths:
       # Python files
       - 'app/**/*.py'
@@ -47,9 +51,18 @@ jobs:
   # Single CI job that runs everything via Dagger
   # This ensures local `dagger call ci --source=.` matches GitHub CI exactly
   ci:
-    runs-on: ubuntu-latest
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: >-
+      ${{
+        github.event_name == 'pull_request' &&
+        github.event.pull_request.user.login == 'dependabot[bot]' &&
+        'nakama-dependabot-windows-x64' ||
+        'nakama-windows-x64'
+      }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Setup Dagger
         uses: dagger/dagger-for-github@v7
@@ -63,14 +76,17 @@ jobs:
 
       - name: CI Summary
         if: always()
+        shell: pwsh
         run: |
-          echo "## CI Summary" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "CI pipeline completed via Dagger" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "To run the same checks locally:" >> $GITHUB_STEP_SUMMARY
-          echo "\`\`\`bash" >> $GITHUB_STEP_SUMMARY
-          echo "just dagger-ci-quick" >> $GITHUB_STEP_SUMMARY
-          echo "# or directly:" >> $GITHUB_STEP_SUMMARY
-          echo "dagger call ci --source=. --skip-build=true" >> $GITHUB_STEP_SUMMARY
-          echo "\`\`\`" >> $GITHUB_STEP_SUMMARY
+          @'
+          ## CI Summary
+
+          CI pipeline completed via Dagger
+
+          To run the same checks locally:
+          ```bash
+          just dagger-ci-quick
+          # or directly:
+          dagger call ci --source=. --skip-build=true
+          ```
+          '@ | Add-Content -Path $env:GITHUB_STEP_SUMMARY

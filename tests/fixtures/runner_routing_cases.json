@@ -1,0 +1,65 @@
+[
+  {
+    "name": "push defaults to physical Windows x64",
+    "event": "push",
+    "action": null,
+    "author": null,
+    "actor": "maintainer",
+    "same_repository": true,
+    "expected_runner": "nakama-windows-x64"
+  },
+  {
+    "name": "Dependabot opened PR uses disposable Windows x64",
+    "event": "pull_request",
+    "action": "opened",
+    "author": "dependabot[bot]",
+    "actor": "dependabot[bot]",
+    "same_repository": true,
+    "expected_runner": "nakama-dependabot-windows-x64"
+  },
+  {
+    "name": "maintainer synchronize preserves Dependabot authorship",
+    "event": "pull_request",
+    "action": "synchronize",
+    "author": "dependabot[bot]",
+    "actor": "maintainer",
+    "same_repository": true,
+    "expected_runner": "nakama-dependabot-windows-x64"
+  },
+  {
+    "name": "maintainer reopen preserves Dependabot authorship",
+    "event": "pull_request",
+    "action": "reopened",
+    "author": "dependabot[bot]",
+    "actor": "maintainer",
+    "same_repository": true,
+    "expected_runner": "nakama-dependabot-windows-x64"
+  },
+  {
+    "name": "human PR is not classified from a Dependabot actor",
+    "event": "pull_request",
+    "action": "synchronize",
+    "author": "contributor",
+    "actor": "dependabot[bot]",
+    "same_repository": true,
+    "expected_runner": "nakama-windows-x64"
+  },
+  {
+    "name": "forked human PR fails closed",
+    "event": "pull_request",
+    "action": "opened",
+    "author": "external-contributor",
+    "actor": "external-contributor",
+    "same_repository": false,
+    "expected_runner": null
+  },
+  {
+    "name": "forked bot-authored PR cannot reach disposable or persistent fleet",
+    "event": "pull_request",
+    "action": "synchronize",
+    "author": "dependabot[bot]",
+    "actor": "maintainer",
+    "same_repository": false,
+    "expected_runner": null
+  }
+]
