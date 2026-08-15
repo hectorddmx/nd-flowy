@@ -35,27 +35,27 @@ mise exec -- just lint
 mise exec -- just check
 ```
 
-## Secret management
+## Secret Management
 
-The project stores `WF_API_KEY` in 1Password. The bootstrap writes the resolved value only to the ignored `mise.local.toml` file.
+Secrets are stored in `mise.local.toml` which is gitignored. The following environment variables are required:
 
-```bash
-mise exec -- just secrets-bootstrap-dry-run
-mise exec -- just secrets-bootstrap
-```
+- `WF_API_KEY` - Workflowy API key for authentication (see [API Keys Guide](docs/workflowy/api-keys.md))
 
-See the [API key guide](docs/workflowy/api-keys.md) for the required 1Password reference.
+These are automatically loaded when using `mise exec --`.
 
-## Persistent application data
+### Generating .env files for Docker
 
-The application uses `.appdata/workflowy_flow.db`. The bootstrap links `.appdata` to the approved iCloud appdata target.
+To generate environment files for Docker from mise configuration:
 
 ```bash
-mise exec -- just appdata-bootstrap-dry-run
-mise exec -- just appdata-bootstrap
+# Generate .env for current environment
+mise env --dotenv > .env.development
+
+# Generate with specific environment
+MISE_ENV=production mise env --dotenv > .env.production
 ```
 
-The bootstrap does not move an existing database. See the [appdata guide](docs/appdata.md) for conflict rules.
+Note: `.env*` files are gitignored and should never be committed.
 
 ## Git Safety Guidelines
 
