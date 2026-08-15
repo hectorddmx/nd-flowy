@@ -44,6 +44,7 @@ htmlcov/
 mise.local.toml
 .env
 .env.*
+.appdata
 
 # Documentation and non-essential files
 docs/

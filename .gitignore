@@ -3,6 +3,9 @@ mise.local.toml
 .env
 .env.*
 
+# Local link to persistent application data
+.appdata
+
 # Python
 __pycache__/
 *.py[cod]

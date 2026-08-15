@@ -1,10 +1,10 @@
 from datetime import datetime
-from enum import Enum
+from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field
 
 
-class StatusTag(str, Enum):
+class StatusTag(StrEnum):
     """Status tags for kanban columns."""
 
     BACKLOG = "BACKLOG"

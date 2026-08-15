@@ -7,9 +7,10 @@ ruff = "latest"
 "npm:@devcontainers/cli" = "latest"
 
 [env]
-# Load environment-specific .env file if it exists
-_.file = [".env.{{ env.MISE_ENV | default(value='development') }}"]
-
-# Optional with defaults (WF_API_KEY should be set in mise.local.toml)
+# Optional defaults. The secret bootstrap writes WF_API_KEY to mise.local.toml.
 WF_API_BASE_URL = "https://workflowy.com/api/v1"
-DATABASE_PATH = "workflowy_flow.db"
+DATABASE_PATH = ".appdata/workflowy_flow.db"
+
+[tasks.verify]
+description = "Run repository lint and tests"
+run = "just check"

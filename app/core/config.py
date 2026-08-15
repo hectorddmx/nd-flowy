@@ -8,8 +8,6 @@ class Settings(BaseSettings):
     """Application settings loaded from environment variables."""
 
     model_config = SettingsConfigDict(
-        env_file=(".env", ".env.devcontainer", ".env.development"),
-        env_file_encoding="utf-8",
         extra="ignore",
     )
 
@@ -18,7 +16,7 @@ class Settings(BaseSettings):
     wf_api_base_url: str = "https://workflowy.com/api/v1"
 
     # Database
-    database_path: Path = Path("workflowy_flow.db")
+    database_path: Path = Path(".appdata/workflowy_flow.db")
 
     # App
     app_name: str = "Workflowy Flow"

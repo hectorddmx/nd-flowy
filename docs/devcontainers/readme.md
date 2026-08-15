@@ -22,12 +22,13 @@ A dev container uses container technology to create a full-featured development 
 ### Prerequisites
 
 - Docker installed and running
-- Your `WF_API_KEY` environment variable set (or in `mise.local.toml`)
+- The secret bootstrap completed
+- The appdata bootstrap completed
 
 ### VS Code
 
 1. Install the [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
-2. Open the project folder
+2. Start VS Code with `mise exec -- code .`
 3. Click "Reopen in Container" when prompted (or use Command Palette: `Dev Containers: Reopen in Container`)
 4. Wait for the container to build and start
 
@@ -45,10 +46,10 @@ A dev container uses container technology to create a full-featured development 
 npm install -g @devcontainers/cli
 
 # Build and start the container
-devcontainer up --workspace-folder .
+mise exec -- just devcontainer-up
 
 # Execute commands in the container
-devcontainer exec --workspace-folder . uv run uvicorn app.main:app --reload --host 0.0.0.0
+mise exec -- just devcontainer-exec uv run uvicorn app.main:app --reload --host 0.0.0.0
 ```
 
 ## Configuration
@@ -63,7 +64,7 @@ The dev container is configured in `.devcontainer/devcontainer.json`:
     "context": ".."
   },
   "forwardPorts": [8000],
-  "containerEnv": {
+  "remoteEnv": {
     "WF_API_KEY": "${localEnv:WF_API_KEY}"
   }
 }
@@ -74,7 +75,7 @@ The dev container is configured in `.devcontainer/devcontainer.json`:
 | Setting | Description |
 |---------|-------------|
 | `forwardPorts` | Ports forwarded from container to host (8000 for the app) |
-| `containerEnv` | Environment variables passed to container |
+| `remoteEnv` | Environment variables passed to container processes |
 | `postCreateCommand` | Runs after container creation (`uv sync`) |
 | `features` | Additional tools installed (git, gh CLI) |
 
@@ -82,24 +83,9 @@ The dev container is configured in `.devcontainer/devcontainer.json`:
 
 The container needs access to your Workflowy API key. Options:
 
-### Option 1: Shell Environment
+Complete the [secret bootstrap](../workflowy/api-keys.md). Then start the editor or CLI through `mise exec --`.
 
-```bash
-export WF_API_KEY=your_api_key_here
-```
-
-Then open your editor - it will pass the variable to the container.
-
-### Option 2: mise.local.toml (recommended)
-
-If you have mise set up locally:
-
-```bash
-# Generate .env file from mise config
-mise env --dotenv > .env.development
-
-# The devcontainer will read WF_API_KEY from your local environment
-```
+The dev container reads `WF_API_KEY` from the local process environment. It does not use `.env.devcontainer`.
 
 ## Running the App
 
@@ -187,10 +173,10 @@ lsof -i :8000
 
 ### Environment variable not passed
 
-Ensure `WF_API_KEY` is exported in your shell before opening the editor:
+Check the environment without printing the key:
 
 ```bash
-echo $WF_API_KEY  # Should print your key
+mise exec -- just env-check
 ```
 
 ## References

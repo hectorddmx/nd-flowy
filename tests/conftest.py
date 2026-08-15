@@ -8,14 +8,13 @@ import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from app.core.database import get_db
-from app.main import app
-from app.models.database import Base
-
-# Set test environment variables
+# Set test environment variables before application imports load settings.
 os.environ["WF_API_KEY"] = "test-api-key"
 os.environ["DATABASE_PATH"] = ":memory:"
 
+from app.core.database import get_db  # noqa: E402
+from app.main import app  # noqa: E402
+from app.models.database import Base  # noqa: E402
 
 # Test database engine
 test_engine = create_async_engine(

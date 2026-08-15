@@ -46,40 +46,17 @@ The `mise.toml` file configures these tools:
 |------|---------|------------|
 | `mise.toml` | Shared config, tools, defaults | Tracked |
 | `mise.local.toml` | Local secrets (WF_API_KEY) | **Gitignored** |
-| `.env.development` | Generated env file | **Gitignored** |
 
 ### Setting Up Secrets
 
-Create `mise.local.toml` with your secrets:
-
-```toml
-[env]
-WF_API_KEY = "your_workflowy_api_key_here"
-```
-
-### Generating .env Files
-
-For Docker or other tools that need `.env` files:
+Use the 1Password bootstrap. Do not type the secret into a file or command argument.
 
 ```bash
-# Generate from mise config
-mise env --dotenv > .env.development
-
-# Or use just
-just env-generate
+mise exec -- just secrets-bootstrap-dry-run
+mise exec -- just secrets-bootstrap
 ```
 
-### Environment-Specific Config
-
-Set `MISE_ENV` to load different configurations:
-
-```bash
-# Development (default)
-MISE_ENV=development mise env --dotenv > .env.development
-
-# Production
-MISE_ENV=production mise env --dotenv > .env.production
-```
+The bootstrap writes only the ignored `mise.local.toml` file. See the [API key guide](../workflowy/api-keys.md).
 
 ## Common Commands
 
@@ -88,7 +65,7 @@ MISE_ENV=production mise env --dotenv > .env.production
 mise install
 
 # Show current environment
-mise env
+mise env --redacted
 
 # Set a tool version
 mise use python@3.12

@@ -32,6 +32,26 @@ install:
 bootstrap: setup install
     @echo "Setup complete. Run 'just run' to start the dev server."
 
+# Create the ignored mise.local.toml from its 1Password reference
+[group('setup')]
+secrets-bootstrap:
+    ./scripts/bootstrap-secrets.sh
+
+# Check the secret bootstrap without reading 1Password
+[group('setup')]
+secrets-bootstrap-dry-run:
+    ./scripts/bootstrap-secrets.sh --dry-run
+
+# Link local application data to the iCloud appdata directory
+[group('setup')]
+appdata-bootstrap:
+    ./scripts/bootstrap-appdata.sh
+
+# Validate and show the appdata link plan without changes
+[group('setup')]
+appdata-bootstrap-dry-run:
+    ./scripts/bootstrap-appdata.sh --dry-run
+
 ### ================================ ###
 ### Development Server
 ### ================================ ###
@@ -134,25 +154,19 @@ docker-restart: docker-down docker-build docker-up-d
 ### Dev Containers
 ### ================================ ###
 
-# Generate .env.devcontainer from mise secrets (required before devcontainer-up)
-[group('devcontainer')]
-devcontainer-env:
-    mise exec -- sh -c 'echo WF_API_KEY=$(printenv WF_API_KEY) > .env.devcontainer'
-    @echo "Generated .env.devcontainer"
-
 # Build dev container
 [group('devcontainer')]
-devcontainer-build: devcontainer-env
+devcontainer-build:
     devcontainer build --workspace-folder .
 
-# Start dev container (generates env file first)
+# Start the dev container
 [group('devcontainer')]
-devcontainer-up: devcontainer-env
+devcontainer-up:
     devcontainer up --workspace-folder .
 
 # Rebuild dev container from scratch
 [group('devcontainer')]
-devcontainer-rebuild: devcontainer-env
+devcontainer-rebuild:
     devcontainer up --workspace-folder . --remove-existing-container
 
 # Execute command in dev container
@@ -164,16 +178,10 @@ devcontainer-exec *args:
 ### Environment
 ### ================================ ###
 
-# Generate .env file from mise config
-[group('env')]
-env-generate:
-    mise env --dotenv > .env.development
-    @echo "Generated .env.development"
-
-# Show current environment variables
+# Show the current environment with secret values redacted
 [group('env')]
 env-show:
-    mise env
+    mise env --redacted
 
 # Check environment is set up correctly
 [group('env')]
