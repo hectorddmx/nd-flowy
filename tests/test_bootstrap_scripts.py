@@ -44,7 +44,7 @@ while [ \"$#\" -gt 0 ]; do
         *) shift ;;
     esac
 done
-sed 's#{{ op://NakamaDevs/nd-flowy/WF_API_KEY }}#test-only-value#' \"$input\" > \"$output\"
+sed 's#{{ op://prj_nakamadevs_nd_flowy/development/WF_API_KEY }}#test-only-value#' \"$input\" > \"$output\"
 """
     )
     binary.chmod(0o755)

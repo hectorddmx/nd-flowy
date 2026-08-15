@@ -7,10 +7,10 @@ The WorkFlowy API key gives full access to the WorkFlowy account. Keep this key 
 The tracked template uses this secret reference:
 
 ```text
-op://NakamaDevs/nd-flowy/WF_API_KEY
+op://prj_nakamadevs_nd_flowy/development/WF_API_KEY
 ```
 
-Create the `nd-flowy` item in the `NakamaDevs` vault before the bootstrap. Add `WF_API_KEY` as a concealed field.
+Create the `development` item in the `prj_nakamadevs_nd_flowy` vault. Add `WF_API_KEY` as a concealed field.
 
 The bootstrap does not create or change the 1Password item.
 
