@@ -14,3 +14,20 @@ DATABASE_PATH = ".appdata/workflowy_flow.db"
 [tasks.verify]
 description = "Run repository lint and tests"
 run = "just check"
+
+# The checks of this repository. `mise run checks` runs all steps, and each step also runs alone.
+# Koba shows each step with its code, its log, and its time.
+[tasks.checks]
+description = "Run every check of this repository, one by one"
+run = [
+  "mise run checks:setup",
+  "mise run checks:verify",
+]
+
+[tasks."checks:setup"]
+description = "Get the packages"
+run = "uv sync --all-extras"
+
+[tasks."checks:verify"]
+description = "Run the checks of the Justfile"
+run = "just check"
